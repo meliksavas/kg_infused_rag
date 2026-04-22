@@ -1,0 +1,1005 @@
+{
+  "metadata": {
+    "domain": "Turkish Cinema",
+    "dataset": "Wikidata5M",
+    "total": 50,
+    "two_hop": 30,
+    "three_hop": 15,
+    "comparison": 5
+  },
+  "questions": [
+    {
+      "question_id": "TR_001",
+      "question_text": "What is the birthplace of the director of \"Thou Gild'st The Even\"?",
+      "reasoning_path": [
+        "Thou Gild'st The Even",
+        "director",
+        "onur unlu",
+        "place of birth",
+        "İzmit"
+      ],
+      "entity_ids": {
+        "A": "Q6088221",
+        "B": "Q6090129",
+        "C": "Q129649"
+      },
+      "gold_answer": "İzmit",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_002",
+      "question_text": "What is the birthplace of the director of güllü?",
+      "reasoning_path": [
+        "güllü",
+        "director",
+        "Atıf Yılmaz Batıbeki",
+        "place of birth",
+        "mersin, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q17450815",
+        "B": "Q758354",
+        "C": "Q134291"
+      },
+      "gold_answer": "mersin, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_003",
+      "question_text": "What is the birthplace of the director of Kopekler Adasi?",
+      "reasoning_path": [
+        "Kopekler Adasi",
+        "director",
+        "halit refiğ",
+        "place of birth",
+        "ismir, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q18713126",
+        "B": "Q2237841",
+        "C": "Q35997"
+      },
+      "gold_answer": "ismir, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_004",
+      "question_text": "What is the birthplace of the director of Erkek ve Dişi?",
+      "reasoning_path": [
+        "erkek ve disi",
+        "director",
+        "halit refiğ",
+        "place of birth",
+        "ismir, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q18712937",
+        "B": "Q2237841",
+        "C": "Q35997"
+      },
+      "gold_answer": "ismir, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_005",
+      "question_text": "What is the birthplace of the director of Grain (film)?",
+      "reasoning_path": [
+        "grain (film)",
+        "director",
+        "Semih Kaplanoğlu",
+        "place of birth",
+        "ismir, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q19954477",
+        "B": "Q1373349",
+        "C": "Q35997"
+      },
+      "gold_answer": "ismir, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_006",
+      "question_text": "What is the birthplace of the director of Zubuk?",
+      "reasoning_path": [
+        "zubuk",
+        "director",
+        "kartal tibet",
+        "place of birth",
+        "Angora, Turkey"
+      ],
+      "entity_ids": {
+        "A": "Q6094318",
+        "B": "Q374415",
+        "C": "Q3640"
+      },
+      "gold_answer": "Angora, Turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_007",
+      "question_text": "What is the birthplace of the director of Canım Sana Feda?",
+      "reasoning_path": [
+        "canım sana feda",
+        "director",
+        "halit refiğ",
+        "place of birth",
+        "ismir, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q18712832",
+        "B": "Q2237841",
+        "C": "Q35997"
+      },
+      "gold_answer": "ismir, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_008",
+      "question_text": "What is the birthplace of the director of Abbas in Flower?",
+      "reasoning_path": [
+        "abbas in flower",
+        "director",
+        "Sinan Cetin",
+        "place of birth",
+        "Bahçesaray (District), Van"
+      ],
+      "entity_ids": {
+        "A": "Q4663809",
+        "B": "Q2288769",
+        "C": "Q803679"
+      },
+      "gold_answer": "Bahçesaray (District), Van",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_009",
+      "question_text": "What is the birthplace of the director of İhtiras Fırtınası?",
+      "reasoning_path": [
+        "İhtiras Fırtınası",
+        "director",
+        "halit refiğ",
+        "place of birth",
+        "ismir, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q6084504",
+        "B": "Q2237841",
+        "C": "Q35997"
+      },
+      "gold_answer": "ismir, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_010",
+      "question_text": "What is the birthplace of the director of Celal and Ceren?",
+      "reasoning_path": [
+        "celal and ceren",
+        "director",
+        "Togan Gokbakar",
+        "place of birth",
+        "ismir, turkey"
+      ],
+      "entity_ids": {
+        "A": "Q4027352",
+        "B": "Q7813033",
+        "C": "Q35997"
+      },
+      "gold_answer": "ismir, turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_011",
+      "question_text": "What is the birthplace of Yavuz Turgul?",
+      "reasoning_path": [
+        "The Unforgettable Director of Love Movies",
+        "director",
+        "yavuz turgul",
+        "place of birth",
+        "istanbul (turkey)"
+      ],
+      "entity_ids": {
+        "A": "Q6073648",
+        "B": "Q8050423",
+        "C": "Q406"
+      },
+      "gold_answer": "istanbul (turkey)",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_012",
+      "question_text": "What is the birthplace of the director of Piano Piano Bacaksız?",
+      "reasoning_path": [
+        "Piano Piano Bacaksız",
+        "director",
+        "Tunç Basaran",
+        "place of birth",
+        "istanbul (turkey)"
+      ],
+      "entity_ids": {
+        "A": "Q6054267",
+        "B": "Q7853403",
+        "C": "Q406"
+      },
+      "gold_answer": "istanbul (turkey)",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_013",
+      "question_text": "What is the birthplace of Orestis Laskos, the director of Beauty from Peran?",
+      "reasoning_path": [
+        "Beauty from Peran",
+        "director",
+        "Orestis Laskos",
+        "place of birth",
+        "elefsis airport"
+      ],
+      "entity_ids": {
+        "A": "Q25999912",
+        "B": "Q3356874",
+        "C": "Q204905"
+      },
+      "gold_answer": "elefsis airport",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_014",
+      "question_text": "What is the birthplace of the director of \"Ölmüş Bir Kadının Evrakı Metrukesi\"?",
+      "reasoning_path": [
+        "ölmüs bir kadinin evraki metrukesi",
+        "director",
+        "metin erksan",
+        "place of birth",
+        "Çanakkale Province"
+      ],
+      "entity_ids": {
+        "A": "Q20002323",
+        "B": "Q936089",
+        "C": "Q47813"
+      },
+      "gold_answer": "Çanakkale Province",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_015",
+      "question_text": "What is the birthplace of the director of Tosun Paşa?",
+      "reasoning_path": [
+        "tosun paşa",
+        "director",
+        "kartal tibet",
+        "place of birth",
+        "Angora, Turkey"
+      ],
+      "entity_ids": {
+        "A": "Q7827905",
+        "B": "Q374415",
+        "C": "Q3640"
+      },
+      "gold_answer": "Angora, Turkey",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_016",
+      "question_text": "What award did Yavuz Turgul receive for directing The Shadow Play?",
+      "reasoning_path": [
+        "The Shadow Play",
+        "director",
+        "yavuz turgul",
+        "award received",
+        "Presidential Culture and Arts Grand Awards"
+      ],
+      "entity_ids": {
+        "A": "Q6058910",
+        "B": "Q8050423",
+        "C": "Q7241424"
+      },
+      "gold_answer": "Presidential Culture and Arts Grand Awards",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_017",
+      "question_text": "What award did Emin Alper receive?",
+      "reasoning_path": [
+        "frenzy (2015 film)",
+        "director",
+        "Emin Alper",
+        "award received",
+        "Berliner Kunstpreis"
+      ],
+      "entity_ids": {
+        "A": "Q20751322",
+        "B": "Q19946609",
+        "C": "Q821609"
+      },
+      "gold_answer": "Berliner Kunstpreis",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_018",
+      "question_text": "What award did Lütfi Akad receive for directing Murderous City?",
+      "reasoning_path": [
+        "murderous city",
+        "director",
+        "lütfi akad",
+        "award received",
+        "Presidential Culture and Arts Grand Awards"
+      ],
+      "entity_ids": {
+        "A": "Q6048850",
+        "B": "Q3176600",
+        "C": "Q7241424"
+      },
+      "gold_answer": "Presidential Culture and Arts Grand Awards",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_019",
+      "question_text": "What award did Lütfi Akad receive for directing \"Six Are Dead\"?",
+      "reasoning_path": [
+        "Six Are Dead",
+        "director",
+        "lütfi akad",
+        "award received",
+        "Presidential Culture and Arts Grand Awards"
+      ],
+      "entity_ids": {
+        "A": "Q25999897",
+        "B": "Q3176600",
+        "C": "Q7241424"
+      },
+      "gold_answer": "Presidential Culture and Arts Grand Awards",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_020",
+      "question_text": "What award did Zeki Ökten receive for directing Çöpçüler kralı?",
+      "reasoning_path": [
+        "Çöpçüler krali",
+        "director",
+        "Zeki Okten",
+        "award received",
+        "Sutherland Award"
+      ],
+      "entity_ids": {
+        "A": "Q7744599",
+        "B": "Q2739722",
+        "C": "Q7650000"
+      },
+      "gold_answer": "Sutherland Award",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_021",
+      "question_text": "What award did Osman Fahir Seden receive for directing The Broken Disk?",
+      "reasoning_path": [
+        "The Broken Disk",
+        "director",
+        "Osman Fahir Seden",
+        "award received",
+        "state artist"
+      ],
+      "entity_ids": {
+        "A": "Q6045125",
+        "B": "Q7107075",
+        "C": "Q7603040"
+      },
+      "gold_answer": "state artist",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_022",
+      "question_text": "What award did Lütfi Akad receive for directing Katil (film)?",
+      "reasoning_path": [
+        "Katil (film)",
+        "director",
+        "lütfi akad",
+        "award received",
+        "Presidential Culture and Arts Grand Awards"
+      ],
+      "entity_ids": {
+        "A": "Q6046323",
+        "B": "Q3176600",
+        "C": "Q7241424"
+      },
+      "gold_answer": "Presidential Culture and Arts Grand Awards",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_023",
+      "question_text": "What award did the director of Beyond the Hill receive?",
+      "reasoning_path": [
+        "Beyond the Hill",
+        "director",
+        "Emin Alper",
+        "award received",
+        "Berliner Kunstpreis"
+      ],
+      "entity_ids": {
+        "A": "Q6084082",
+        "B": "Q19946609",
+        "C": "Q821609"
+      },
+      "gold_answer": "Berliner Kunstpreis",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_024",
+      "question_text": "What award did Lütfi Akad receive for directing Kanun nama?",
+      "reasoning_path": [
+        "Kanun namina",
+        "director",
+        "lütfi akad",
+        "award received",
+        "Presidential Culture and Arts Grand Awards"
+      ],
+      "entity_ids": {
+        "A": "Q6083314",
+        "B": "Q3176600",
+        "C": "Q7241424"
+      },
+      "gold_answer": "Presidential Culture and Arts Grand Awards",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_025",
+      "question_text": "What award did Osman Fahir Seden receive for directing \"A Handful of Soil\"?",
+      "reasoning_path": [
+        "a handful of soil",
+        "director",
+        "Osman Fahir Seden",
+        "award received",
+        "state artist"
+      ],
+      "entity_ids": {
+        "A": "Q6046554",
+        "B": "Q7107075",
+        "C": "Q7603040"
+      },
+      "gold_answer": "state artist",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_026",
+      "question_text": "What is the nationality of the director of Shadows and Faces?",
+      "reasoning_path": [
+        "Shadows and Faces",
+        "director",
+        "derviş zaim",
+        "country of citizenship",
+        "Kuzey Kibris"
+      ],
+      "entity_ids": {
+        "A": "Q7460798",
+        "B": "Q3811192",
+        "C": "Q23681"
+      },
+      "gold_answer": "Kuzey Kibris",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_027",
+      "question_text": "What is the nationality of the director of Beauty from Peran?",
+      "reasoning_path": [
+        "Beauty from Peran",
+        "director",
+        "Orestis Laskos",
+        "country of citizenship",
+        "hellada"
+      ],
+      "entity_ids": {
+        "A": "Q25999912",
+        "B": "Q3356874",
+        "C": "Q41"
+      },
+      "gold_answer": "hellada",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_028",
+      "question_text": "What is the nationality of the director of White Fire?",
+      "reasoning_path": [
+        "white fire",
+        "director",
+        "jean-marie pallardy",
+        "country of citizenship",
+        "iso 3166-1:fr"
+      ],
+      "entity_ids": {
+        "A": "Q3561666",
+        "B": "Q1685054",
+        "C": "Q142"
+      },
+      "gold_answer": "iso 3166-1:fr",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_029",
+      "question_text": "What is the nationality of the director of Playing with Death?",
+      "reasoning_path": [
+        "Playing with Death",
+        "director",
+        "Hamid tamjidi",
+        "country of citizenship",
+        "Persian State of Iran"
+      ],
+      "entity_ids": {
+        "A": "Q7203434",
+        "B": "Q5644666",
+        "C": "Q794"
+      },
+      "gold_answer": "Persian State of Iran",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_030",
+      "question_text": "What is the nationality of the director of İstanbul Kırmızısı (film)?",
+      "reasoning_path": [
+        "İstanbul Kırmızısı (film)",
+        "director",
+        "Ferzan Özpetek",
+        "country of citizenship",
+        "P:I"
+      ],
+      "entity_ids": {
+        "A": "Q25480414",
+        "B": "Q55460",
+        "C": "Q38"
+      },
+      "gold_answer": "P:I",
+      "difficulty": "2-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_031",
+      "question_text": "In which country was the director of Güneşe Giden Yol born?",
+      "reasoning_path": [
+        "Güneşe Giden Yol",
+        "director",
+        "halit refiğ",
+        "birth city",
+        "ismir, turkey",
+        "country",
+        "Ottoman empire"
+      ],
+      "entity_ids": {
+        "A": "Q18713008",
+        "B": "Q2237841",
+        "C": "Q35997",
+        "D": "Q12560"
+      },
+      "gold_answer": "Ottoman empire",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_032",
+      "question_text": "In which country was Deniz Gamze Erguven, the director of Mustang, born?",
+      "reasoning_path": [
+        "mustang (film)",
+        "director",
+        "deniz gamze erguven",
+        "birth city",
+        "Angora, Turkey",
+        "country",
+        "turkiye"
+      ],
+      "entity_ids": {
+        "A": "Q19824796",
+        "B": "Q20730476",
+        "C": "Q3640",
+        "D": "Q43"
+      },
+      "gold_answer": "turkiye",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_033",
+      "question_text": "In which country was Çagan Irmak, the director of Asmalı Konak, born?",
+      "reasoning_path": [
+        "asmali konak",
+        "director",
+        "Çagan Irmak",
+        "birth city",
+        "sığacık",
+        "country",
+        "turkiye"
+      ],
+      "entity_ids": {
+        "A": "Q2250216",
+        "B": "Q272718",
+        "C": "Q2523774",
+        "D": "Q43"
+      },
+      "gold_answer": "turkiye",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_034",
+      "question_text": "In which country was the director of Shadows and Faces born?",
+      "reasoning_path": [
+        "Shadows and Faces",
+        "director",
+        "derviş zaim",
+        "birth city",
+        "Gazimağusa",
+        "country",
+        "greek cyprus"
+      ],
+      "entity_ids": {
+        "A": "Q7460798",
+        "B": "Q3811192",
+        "C": "Q193190",
+        "D": "Q229"
+      },
+      "gold_answer": "greek cyprus",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_035",
+      "question_text": "In which country was the director of Yor, the Hunter from the Future born?",
+      "reasoning_path": [
+        "yor, the hunter from the future",
+        "director",
+        "anthony m. dawson",
+        "birth city",
+        "Roma (city)",
+        "country",
+        "Res Publica Romana"
+      ],
+      "entity_ids": {
+        "A": "Q1307030",
+        "B": "Q603216",
+        "C": "Q220",
+        "D": "Q17167"
+      },
+      "gold_answer": "Res Publica Romana",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_036",
+      "question_text": "In which country was Atıf Yılmaz Batıbeki, the director of Devil, My Friend, born?",
+      "reasoning_path": [
+        "devil, my friend",
+        "director",
+        "Atıf Yılmaz Batıbeki",
+        "birth city",
+        "mersin, turkey",
+        "country",
+        "turkiye"
+      ],
+      "entity_ids": {
+        "A": "Q6074177",
+        "B": "Q758354",
+        "C": "Q134291",
+        "D": "Q43"
+      },
+      "gold_answer": "turkiye",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_037",
+      "question_text": "In which country was the director of Sark Bülbülü born?",
+      "reasoning_path": [
+        "Sark Bülbülü",
+        "director",
+        "kartal tibet",
+        "birth city",
+        "Angora, Turkey",
+        "country",
+        "turkiye"
+      ],
+      "entity_ids": {
+        "A": "Q6050998",
+        "B": "Q374415",
+        "C": "Q3640",
+        "D": "Q43"
+      },
+      "gold_answer": "turkiye",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_038",
+      "question_text": "In which country was Aida Begic, the director of Do Not Forget Me Istanbul, born?",
+      "reasoning_path": [
+        "do not forget me istanbul",
+        "director",
+        "Aida Begic",
+        "birth city",
+        "Rajvosa",
+        "country",
+        "Ottoman empire"
+      ],
+      "entity_ids": {
+        "A": "Q20065085",
+        "B": "Q2827768",
+        "C": "Q11194",
+        "D": "Q12560"
+      },
+      "gold_answer": "Ottoman empire",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_039",
+      "question_text": "In which country was the director of Bal born?",
+      "reasoning_path": [
+        "bal (film",
+        "director",
+        "Semih Kaplanoğlu",
+        "birth city",
+        "ismir, turkey",
+        "country",
+        "Ottoman empire"
+      ],
+      "entity_ids": {
+        "A": "Q804582",
+        "B": "Q1373349",
+        "C": "Q35997",
+        "D": "Q12560"
+      },
+      "gold_answer": "Ottoman empire",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_040",
+      "question_text": "In which country was Stefan Arsenijevic, the director of Do Not Forget Me Istanbul, born?",
+      "reasoning_path": [
+        "do not forget me istanbul",
+        "director",
+        "Stefan Arsenijevic",
+        "birth city",
+        "Belgrado",
+        "country",
+        "Serb Kingdom"
+      ],
+      "entity_ids": {
+        "A": "Q20065085",
+        "B": "Q2335956",
+        "C": "Q3711",
+        "D": "Q241748"
+      },
+      "gold_answer": "Serb Kingdom",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_041",
+      "question_text": "In which administrative region is the birthplace of the director of Güneşe Giden Yol located?",
+      "reasoning_path": [
+        "Güneşe Giden Yol",
+        "director",
+        "halit refiğ",
+        "birth city",
+        "ismir, turkey",
+        "administrative region",
+        "i̇zmir province"
+      ],
+      "entity_ids": {
+        "A": "Q18713008",
+        "B": "Q2237841",
+        "C": "Q35997",
+        "D": "Q344490"
+      },
+      "gold_answer": "i̇zmir province",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_042",
+      "question_text": "In which administrative region is the birthplace of the director of Yedi Evlat İki Damat located?",
+      "reasoning_path": [
+        "Yedi Evlat İki Damat",
+        "director",
+        "halit refiğ",
+        "birth city",
+        "ismir, turkey",
+        "administrative region",
+        "i̇zmir province"
+      ],
+      "entity_ids": {
+        "A": "Q6064376",
+        "B": "Q2237841",
+        "C": "Q35997",
+        "D": "Q344490"
+      },
+      "gold_answer": "i̇zmir province",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_043",
+      "question_text": "In which administrative region is Angora, Turkey, located?",
+      "reasoning_path": [
+        "mustang (film)",
+        "director",
+        "deniz gamze erguven",
+        "birth city",
+        "Angora, Turkey",
+        "administrative region",
+        "Galatia Salutaris"
+      ],
+      "entity_ids": {
+        "A": "Q19824796",
+        "B": "Q20730476",
+        "C": "Q3640",
+        "D": "Q1249412"
+      },
+      "gold_answer": "Galatia Salutaris",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_044",
+      "question_text": "In which administrative region is the birthplace of Halit Refiğ, the director of Gurbet Kuşları, located?",
+      "reasoning_path": [
+        "gurbet kuslari",
+        "director",
+        "halit refiğ",
+        "birth city",
+        "ismir, turkey",
+        "administrative region",
+        "i̇zmir province"
+      ],
+      "entity_ids": {
+        "A": "Q6086827",
+        "B": "Q2237841",
+        "C": "Q35997",
+        "D": "Q344490"
+      },
+      "gold_answer": "i̇zmir province",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_045",
+      "question_text": "In which administrative region is the birthplace of the director of Killing in Istanbul located?",
+      "reasoning_path": [
+        "killing in istanbul",
+        "director",
+        "yılmaz atadeniz",
+        "birth city",
+        "istanbul (turkey)",
+        "administrative region",
+        "greater istanbul"
+      ],
+      "entity_ids": {
+        "A": "Q6407788",
+        "B": "Q6051778",
+        "C": "Q406",
+        "D": "Q534799"
+      },
+      "gold_answer": "greater istanbul",
+      "difficulty": "3-hop",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_046",
+      "question_text": "Which film's director was born in Istanbul: güllü or Killing in Istanbul?",
+      "reasoning_path": [
+        "[Path A] güllü → director → Atıf Yılmaz Batıbeki → place of birth → mersin, turkey",
+        "[Path B] killing in istanbul → director → yılmaz atadeniz → place of birth → istanbul (turkey)",
+        "comparison: istanbul matches Path B"
+      ],
+      "entity_ids": {
+        "A1": "Q17450815",
+        "B1": "Q758354",
+        "C1": "Q134291",
+        "A2": "Q6407788",
+        "B2": "Q6051778",
+        "C2": "Q406"
+      },
+      "gold_answer": "Killing in Istanbul",
+      "difficulty": "comparison",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_047",
+      "question_text": "Were Kopekler Adasi and Gurbet Kuşları directed by the same person?",
+      "reasoning_path": [
+        "[Path A] kopekler adasi → director → halit refiğ",
+        "[Path B] gurbet kuslari → director → halit refiğ",
+        "comparison: same director"
+      ],
+      "entity_ids": {
+        "A1": "Q18713126",
+        "B":  "Q2237841",
+        "A2": "Q6086827"
+      },
+      "gold_answer": "yes",
+      "difficulty": "comparison",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_048",
+      "question_text": "Did the same director make both güllü and Thou Gild'st The Even?",
+      "reasoning_path": [
+        "[Path A] güllü → director → Atıf Yılmaz Batıbeki (Q758354)",
+        "[Path B] Thou Gild'st The Even → director → onur unlu (Q6090129)",
+        "comparison: different directors"
+      ],
+      "entity_ids": {
+        "A1": "Q17450815",
+        "B1": "Q758354",
+        "A2": "Q6088221",
+        "B2": "Q6090129"
+      },
+      "gold_answer": "no",
+      "difficulty": "comparison",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_049",
+      "question_text": "Which film has a director born in İzmir: Kopekler Adasi or Killing in Istanbul?",
+      "reasoning_path": [
+        "[Path A] kopekler adasi → director → halit refiğ → place of birth → ismir, turkey",
+        "[Path B] killing in istanbul → director → yılmaz atadeniz → place of birth → istanbul (turkey)",
+        "comparison: İzmir matches Path A"
+      ],
+      "entity_ids": {
+        "A1": "Q18713126",
+        "B1": "Q2237841",
+        "C1": "Q35997",
+        "A2": "Q6407788",
+        "B2": "Q6051778",
+        "C2": "Q406"
+      },
+      "gold_answer": "Kopekler Adasi",
+      "difficulty": "comparison",
+      "domain": "cinema"
+    },
+    {
+      "question_id": "TR_050",
+      "question_text": "Was Mustang directed by the same director who made güllü?",
+      "reasoning_path": [
+        "[Path A] mustang (film) → director → deniz gamze erguven (Q20730476)",
+        "[Path B] güllü → director → Atıf Yılmaz Batıbeki (Q758354)",
+        "comparison: different directors"
+      ],
+      "entity_ids": {
+        "A1": "Q19824796",
+        "B1": "Q20730476",
+        "A2": "Q17450815",
+        "B2": "Q758354"
+      },
+      "gold_answer": "no",
+      "difficulty": "comparison",
+      "domain": "cinema"
+    }
+  ]
+}

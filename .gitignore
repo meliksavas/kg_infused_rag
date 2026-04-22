@@ -1,0 +1,24 @@
+# Environment
+.env
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Raw dataset (too large for git)
+wikidata5m_raw_data/
+
+# Neo4j CSV import files (generated from raw data)
+ingestion/*.csv
+
+# Evaluation results (large JSON files — regenerate with evaluation/evaluate.py)
+results/
+
+# Generated report artifacts
+report/stats_report.md
+*.pdf
+
+# IDE
+.vscode/
+.idea/
+.claude/

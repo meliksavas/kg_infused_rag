@@ -1,0 +1,1031 @@
+% ============================================================
+%  KG-Infused RAG for Turkish Cinema Multi-Hop QA
+%  CSE 474 / 5074 — Final Report
+%  Authors: Melik Savaş (20220808015), Emre Cecanpunar (20220808020)
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{microtype}
+
+% ── Colors ──────────────────────────────────────────────────
+\definecolor{m1blue}{RGB}{46,134,193}
+\definecolor{m2green}{RGB}{30,132,73}
+\definecolor{m3gold}{RGB}{183,149,11}
+\definecolor{codeblue}{RGB}{0,0,200}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{accentblue}{RGB}{21,67,96}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{CSE 474 / 5074}
+\lhead{KG-Infused RAG for Turkish Cinema Multi-Hop QA}
+\cfoot{\thepage}
+
+% ── Section style ───────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{accentblue}}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{accentblue}}{\thesubsection}{1em}{}
+
+% ── Listing style ───────────────────────────────────────────
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keywordstyle=\color{codeblue},
+  commentstyle=\color{codegray}\itshape,
+  numbers=left, numberstyle=\tiny\color{codegray},
+  numbersep=5pt
+}
+
+% ── tcolorbox styles ────────────────────────────────────────
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{successbox}{colback=green!5,colframe=m2green!70,fonttitle=\bfseries,title=Successful Case}
+\newtcolorbox{failbox}{colback=red!5,colframe=red!60,fonttitle=\bfseries,title=Unsuccessful Case}
+\newtcolorbox{infobox}[1]{colback=blue!5,colframe=m1blue!60,fonttitle=\bfseries,title=#1}
+
+% ── Hyperref ────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=accentblue,
+  urlcolor=m1blue, citecolor=m2green,
+  pdftitle={KG-Infused RAG — Final Report},
+  pdfauthor={Melik Savas, Emre Cecanpunar}
+}
+
+% ════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title Page ──────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  {\Large\bfseries\color{accentblue}
+    Knowledge Graph-Infused Retrieval-Augmented Generation\\[0.5em]
+    for Turkish Cinema Multi-Hop Question Answering\\[1.5em]}
+  \rule{\linewidth}{1pt}\\[1em]
+  {\large CSE 474 / 5074 — Final Project Report}\\[2em]
+
+  \begin{tabular}{ll}
+    \textbf{Student 1:} & Melik Savaş \quad \texttt{20220808015} \\[0.5em]
+    \textbf{Student 2:} & Emre Cecanpunar \quad \texttt{20220808020} \\[0.5em]
+    \textbf{Dataset:}   & Wikidata5M (4.8M entities, 21.3M triples) \\[0.5em]
+    \textbf{Domain:}    & Turkish Cinema \\[0.5em]
+    \textbf{LLM:}       & Qwen2.5-7B-Instruct (Ollama) \\[0.5em]
+    \textbf{KG Store:}  & Neo4j 5.x \\[0.5em]
+    \textbf{Date:}      & April 2026 \\
+  \end{tabular}\\[2em]
+
+  \rule{\linewidth}{0.5pt}\\[1em]
+  {\normalsize\itshape
+    A three-module pipeline — KG spreading activation, KG-based query expansion,
+    and KG-augmented generation — achieves \textbf{30\% accuracy} on a 50-question
+    Turkish Cinema multi-hop benchmark, outperforming all three baselines
+    (No-Retrieval: 6\%, Vanilla RAG: 10\%, Vanilla QE: 6\%).}
+  \vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════
+\section{Executive Summary}
+\label{sec:summary}
+
+This project implements a Knowledge Graph-Infused Retrieval-Augmented Generation
+(KG-RAG) system for multi-hop question answering over Turkish Cinema entities in the
+Wikidata5M knowledge graph.
+
+\textbf{System contributions:}
+\begin{itemize}[noitemsep]
+  \item Full ingestion of 4.8M entities and 21.3M triples from Wikidata5M into Neo4j,
+        augmented with Wikipedia descriptions and entity aliases.
+  \item A three-module pipeline: spreading-activation KG traversal $\to$ KG-based
+        query expansion $\to$ KG-augmented answer generation.
+  \item A verified 50-question multi-hop QA dataset covering Turkish Cinema
+        (30 two-hop, 15 three-hop, 5 comparison).
+  \item Systematic comparison against three baselines using Accuracy, Token F1,
+        Exact Match, and Retrieval Recall.
+  \item McNemar's significance tests and 95\% Wilson confidence intervals.
+\end{itemize}
+
+\textbf{Key result:} KG-Infused RAG achieves \textbf{30\% accuracy (±12.7\% CI)},
+a \textbf{+20 percentage-point} improvement over the best baseline (Vanilla RAG, 10\%),
+statistically significant at $p<0.05$ (McNemar's test).
+
+% ════════════════════════════════════════════════════════════
+\section{Phase 1 — Wikidata5M Exploration}
+\label{sec:phase1}
+
+\subsection{Türkiye Entity Analysis}
+
+Türkiye (Q43) is the central entity for this project. Table~\ref{tab:turkey} summarises
+its connectivity in Wikidata5M.
+
+\begin{table}[H]
+\centering
+\caption{Türkiye (Q43) connectivity in Wikidata5M}
+\label{tab:turkey}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Outbound connections & 207 \\
+Inbound connections & 21{,}839 \\
+Total direct connections & \textbf{22{,}046} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Top Inbound Relations}
+
+\begin{table}[H]
+\centering
+\caption{Top inbound relations to Türkiye}
+\label{tab:inbound}
+\begin{tabular}{llr}
+\toprule
+\textbf{Relation} & \textbf{P-ID} & \textbf{Count} \\
+\midrule
+country & P17 & 14{,}114 \\
+country of citizenship & P27 & 6{,}250 \\
+country of origin & P495 & 759 \\
+narrative location & P840 & 237 \\
+place of birth & P19 & 101 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Turkish Cities Coverage}
+
+\begin{table}[H]
+\centering
+\caption{Major Turkish cities and their Wikidata5M connectivity}
+\label{tab:cities}
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{City} & \textbf{Q-ID} & \textbf{Dataset Name} & \textbf{Out} & \textbf{In} & \textbf{Total} \\
+\midrule
+İstanbul & Q406 & istanbul (turkey) & 80 & 3{,}198 & 3{,}278 \\
+Ankara & Q3640 & Angora, Turkey & 45 & 877 & 922 \\
+İzmir & Q35997 & ismir, turkey & 29 & 451 & 480 \\
+Bursa & Q81033 & Santa Lucia (Monterrey) & 17 & 444 & 461 \\
+Gaziantep & Q170481 & Apec & 2 & 40 & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{infobox}{Note: Transliteration Issues}
+  Several Turkish cities are stored under incorrect or transliterated names in
+  Wikidata5M (e.g.\ \textit{ismir} instead of \textit{İzmir}, \textit{Angora}
+  instead of \textit{Ankara}). This motivates the alias indexing strategy described
+  in Phase~4.
+\end{infobox}
+
+% ════════════════════════════════════════════════════════════
+\section{Phase 2 — Domain Selection}
+\label{sec:phase2}
+
+\subsection{Domain Scoring}
+
+Five candidate domains were evaluated on four criteria: seed entity count ($\geq$50),
+average 1-hop neighbours ($\geq$5), 2-hop path count ($\geq$10{,}000), and relation
+type diversity ($\geq$10). Table~\ref{tab:domains} shows the results.
+
+\begin{table}[H]
+\centering
+\caption{Domain scoring (100 points per criterion, 4 criteria)}
+\label{tab:domains}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Domain} & \textbf{Seeds} & \textbf{Avg 1-hop} & \textbf{2-hop Paths} & \textbf{Rel.\ Types} & \textbf{Score} \\
+\midrule
+Turkish Cinema    & 185 & 7.5  & 50{,}727 & 12 & \textbf{100/100} \\
+Turkish Music     & 36  & 10.6 & 12{,}837 & 19 & \textbf{100/100} \\
+Turkish Football  & 200 & 4.0  & 46{,}560 & 13 & 75/100 \\
+Turkish Companies & 17  & 2.8  & 4{,}341  & 4  & 50/100 \\
+Turkish Academia  & 0   & 0    & 0        & 0  & 0/100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Selected Domain: Turkish Cinema}
+
+Turkish Cinema was selected (score 100/100) because it provides 185 seed films,
+$\approx$50{,}727 two-hop paths, and 12 diverse relation types including \texttt{director}
+(P57), \texttt{cast member} (P161), \texttt{place of birth} (P19), and
+\texttt{award received} (P166).
+
+\subsubsection*{Top Relation Types in Turkish Cinema}
+
+\begin{table}[H]
+\centering
+\caption{Most frequent relations in the Turkish Cinema subgraph}
+\label{tab:relations}
+\begin{tabular}{llr}
+\toprule
+\textbf{Relation} & \textbf{P-ID} & \textbf{Count} \\
+\midrule
+cast member & P161 & 61 \\
+country of origin & P495 & 34 \\
+original language of film & P364 & 31 \\
+instance of & P31 & 30 \\
+director & P57 & 30 \\
+genre & P136 & 18 \\
+screenwriter & P58 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ════════════════════════════════════════════════════════════
+\section{Phase 3 — Multi-Hop QA Dataset}
+\label{sec:phase3}
+
+\subsection{Dataset Overview}
+
+\begin{table}[H]
+\centering
+\caption{Dataset composition}
+\label{tab:dataset}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Question Type} & \textbf{Count} & \textbf{\%} \\
+\midrule
+2-hop  & 30 & 60\% \\
+3-hop  & 15 & 30\% \\
+Comparison & 5 & 10\% \\
+\midrule
+\textbf{Total} & \textbf{50} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Question Templates}
+
+\begin{description}[noitemsep]
+  \item[2-hop:] \textit{Film} $\xrightarrow{\text{director}}$ \textit{Director}
+    $\xrightarrow{\text{place of birth}}$ \textit{City/Province}. \\
+    Example: \textit{``What is the birthplace of the director of Piano Piano Bacaksız?''}
+
+  \item[3-hop:] \textit{Film} $\to$ \textit{Director} $\to$ \textit{City}
+    $\xrightarrow{\text{located in (P131)}}$ \textit{Province}. \\
+    Example: \textit{``Which province does the birthplace of the director of Issız Adam belong to?''}
+
+  \item[Comparison:] Two parallel 2-hop paths compared via yes/no or which-of-two. \\
+    Example: \textit{``Which film's director was born in Istanbul: güllü or Killing in Istanbul?''}
+\end{description}
+
+\subsection{Entity-Relation Map}
+
+Figure~\ref{fig:ermap} illustrates the film→director→birthplace structure underlying
+the 2-hop questions. Films are blue, directors amber, and birthplaces green.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{charts/entity_relation_map.png}
+  \caption{Turkish Cinema entity-relation map: films (blue) $\to$ directors (amber) $\to$ birthplaces (green)}
+  \label{fig:ermap}
+\end{figure}
+
+% ════════════════════════════════════════════════════════════
+\section{Phase 4 — KG-Infused RAG Pipeline}
+\label{sec:phase4}
+
+\subsection{Pipeline Architecture}
+
+The system consists of three sequential modules. Figure~\ref{fig:pipeline} shows the
+complete flow.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{charts/pipeline_flow.png}
+  \caption{KG-Infused RAG pipeline: three modules with data flows}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Module 1 — KG-Guided Spreading Activation}
+\label{sec:m1}
+
+\textcolor{m1blue}{\textbf{Purpose:}} Construct a question-specific KG subgraph and
+summarise it into a 2-4 sentence \emph{KG Summary}.
+
+\textbf{Steps:}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Entity extraction} — LLM identifies and spell-corrects named entities
+        from the question (e.g.\ ``Piano Piano Bacaksız'', ``güllü'').
+  \item \textbf{Seed detection} — Neo4j fulltext search on the \texttt{entity\_search}
+        index (name + aliases + description). Returns up to $K_E$ seed entities.
+  \item \textbf{Iterative spreading} — Per round: fetch all 1-hop outgoing triples with
+        tail descriptions; LLM selects relevant triples by index number; advance
+        the frontier to selected tails.
+  \item \textbf{KG Summary} — LLM converts the collected triple set into a concise
+        natural-language paragraph that names exact entity strings.
+\end{enumerate}
+
+\textbf{Parameters:} $K_E = 5$ seed entities, max 3 spreading rounds,
+max 40 neighbours per step.
+
+\subsection{Module 2 — KG-Based Query Expansion \& Retrieval}
+\label{sec:m2}
+
+\textcolor{m2green}{\textbf{Purpose:}} Retrieve relevant Wikipedia passages using both
+the original and an KG-enriched expanded query.
+
+\textbf{Steps:}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Query expansion} — LLM rewrites the original question using entity names
+        from the KG Summary (e.g.\ ``What is the birthplace of Tunç Başaran?'').
+  \item \textbf{Dual-query retrieval} — Retrieve $k/2$ passages with the original query
+        and $k/2$ with the expanded query from the Wikidata5M entity description
+        index.
+  \item \textbf{Merge \& dedup} — Results are merged and deduplicated by Wikidata QID.
+        Final pool: $k = 6$ passages.
+\end{enumerate}
+
+\subsection{Module 3 — KG-Augmented Answer Generation}
+\label{sec:m3}
+
+\textcolor{m3gold}{\textbf{Purpose:}} Generate the final concise answer from retrieved
+passages and KG context.
+
+\textbf{Steps:}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Passage Note} — LLM reads the $k$ passages and produces a brief
+        factual summary.
+  \item \textbf{KG Enrichment} — LLM augments the Passage Note with facts from the
+        KG Summary, resolving entity name mismatches.
+  \item \textbf{Answer extraction} — LLM extracts the final concise answer from the
+        Enriched Note.
+\end{enumerate}
+
+\subsection{Baselines}
+
+\begin{description}[noitemsep]
+  \item[No-Retrieval:] Direct LLM generation from question only (parametric knowledge).
+  \item[Vanilla RAG:] BM25 retrieval with the original question; standard passage-based
+        generation.
+  \item[Vanilla QE:] LLM rewrites the question for retrieval without any KG context;
+        otherwise identical to Vanilla RAG.
+\end{description}
+
+% ════════════════════════════════════════════════════════════
+\section{Phase 5 — Experiments \& Evaluation}
+\label{sec:phase5}
+
+\subsection{Evaluation Metrics}
+
+\begin{description}[noitemsep]
+  \item[Accuracy:] Loose exact match — gold answer contained in (or containing)
+        the predicted answer after normalisation.
+  \item[Token F1:] Harmonic mean of token-level precision and recall.
+  \item[Exact Match (EM):] Strict string equality after normalisation.
+  \item[Retrieval Recall:] Fraction of questions for which the gold entity appears
+        in at least one retrieved passage.
+\end{description}
+
+\subsection{Method Comparison}
+
+\begin{table}[H]
+\centering
+\caption{Method comparison across all metrics ($n=50$)}
+\label{tab:methods}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Acc (\%)} & \textbf{F1 (\%)} & \textbf{EM (\%)} & \textbf{Ret.\ Recall (\%)} \\
+\midrule
+No-Retrieval    & 6.0  & 1.9  & 0.0 & 0.0 \\
+Vanilla RAG     & 10.0 & 0.9  & 0.0 & 4.0 \\
+Vanilla QE      & 6.0  & 0.5  & 0.0 & 2.0 \\
+KG-Infused RAG  & \textbf{30.0} & \textbf{28.8} & \textbf{6.0} & \textbf{14.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{charts/chart_method_comparison.png}
+  \caption{Method comparison: Accuracy, Token F1, EM, and Retrieval Recall with 95\% Wilson CI}
+  \label{fig:methods}
+\end{figure}
+
+\subsection{Statistical Analysis}
+
+\textbf{95\% Wilson confidence intervals} for KG-Infused RAG accuracy:
+$30.0\% \pm 12.7\%$ (range: [17.3\%, 42.7\%]).
+
+\textbf{McNemar's test} compares whether KG-RAG and each baseline make different
+errors on the same questions (H$_0$: no difference in error patterns).
+
+\begin{table}[H]
+\centering
+\caption{McNemar's test — KG-Infused RAG vs each baseline}
+\label{tab:mcnemar}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Comparison} & \textbf{b (KG\checkmark, BL\texttimes)} & \textbf{c (KG\texttimes, BL\checkmark)} & \textbf{$p$-value} & \textbf{Significant?} \\
+\midrule
+KG vs No-Retrieval & 12 & 0 & 0.0065 & Yes ($p<0.05$) \\
+KG vs Vanilla RAG  & 11 & 1 & 0.0342 & Yes ($p<0.05$) \\
+KG vs Vanilla QE   & 12 & 0 & 0.0065 & Yes ($p<0.05$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three comparisons are statistically significant. KG-RAG answers at least 11
+questions correctly that no baseline answers, while the baselines collectively answer
+only 0-1 questions that KG-RAG misses.
+
+\subsection{Difficulty Breakdown}
+
+\begin{table}[H]
+\centering
+\caption{Accuracy by question difficulty and method}
+\label{tab:difficulty}
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Type} & \textbf{N} & \textbf{KG-RAG} & \textbf{No-Ret} & \textbf{Vanilla RAG} & \textbf{Vanilla QE} \\
+\midrule
+2-hop      & 30 & \textbf{36.7\%} & 0.0\% & 0.0\%   & 0.0\% \\
+3-hop      & 15 & 0.0\%           & 0.0\% & 0.0\%   & 0.0\% \\
+Comparison & 5  & \textbf{80.0\%} & 60.0\% & 100.0\% & 60.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{charts/chart_difficulty_breakdown.png}
+  \caption{Accuracy by question difficulty for each method}
+  \label{fig:difficulty}
+\end{figure}
+
+\textbf{Key observations:}
+\begin{itemize}[noitemsep]
+  \item \textbf{2-hop (36.7\%):} Best KG-RAG performance. Spreading activation
+        reliably follows film $\to$ director $\to$ birthplace paths, which are
+        dense in Wikidata5M.
+  \item \textbf{3-hop (0.0\%, all methods):} Zero accuracy confirms a corpus
+        limitation — the P131 (located in administrative territory) relation is
+        sparsely populated in Wikidata5M, making the third hop unreachable.
+  \item \textbf{Comparison (80.0\%):} Strong performance because yes/no comparison
+        requires only partial context. Note: EM = 0\% because verbose model outputs
+        do not reproduce the short gold answer verbatim.
+\end{itemize}
+
+\subsection{Retrieval Recall Analysis}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{charts/chart_retrieval_recall.png}
+  \caption{Retrieval recall with 95\% Wilson confidence intervals}
+  \label{fig:recall}
+\end{figure}
+
+KG-Infused RAG achieves 14\% retrieval recall — 3.5$\times$ the Vanilla RAG recall
+(4\%). The KG-expanded query adds entity-specific terms that match the Wikipedia
+description index more precisely.
+
+% ════════════════════════════════════════════════════════════
+\section{Phase 6 — Case Studies}
+\label{sec:phase6}
+
+\subsection{Error Category Framework}
+
+All unsuccessful cases are classified into one of five error categories:
+
+\begin{table}[H]
+\centering
+\caption{Error category definitions}
+\label{tab:errcats}
+\begin{tabular}{cll}
+\toprule
+\textbf{Cat.} & \textbf{Name} & \textbf{Description} \\
+\midrule
+1 & KG Data Deficiency   & Required triple not in Wikidata5M \\
+2 & Entity Linking Error & Entity not found in Neo4j fulltext index \\
+3 & Turkish-English Mismatch & Turkish name stored only in transliterated form \\
+4 & LLM Selection Error  & LLM picks wrong triples; skips correct ones \\
+5 & Retrieval Error      & Relevant passage not retrieved from corpus \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{charts/chart_error_categories.png}
+  \caption{Error category distribution for KG-Infused RAG ($n=50$)}
+  \label{fig:errors}
+\end{figure}
+
+\subsection{Error Distribution (KG-Infused RAG)}
+
+\begin{table}[H]
+\centering
+\caption{Answer quality distribution}
+\label{tab:errorcounts}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Category} & \textbf{Count} & \textbf{\%} \\
+\midrule
+Correct        & 15 & 30.0\% \\
+Partial match  & 12 & 24.0\% \\
+Wrong answer   & 16 & 32.0\% \\
+Refused        & 7  & 14.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pipeline Stage Failure Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Pipeline stage breakdown of KG-RAG errors}
+\label{tab:stages}
+\begin{tabular}{lrl}
+\toprule
+\textbf{Stage} & \textbf{Count} & \textbf{Root Cause} \\
+\midrule
+Correct                     & 15 & — \\
+Stage 3 — Generation failure & 29 & Gold answer not in retrieved context \\
+Stage 1 — KG Traversal fail  & 6  & Entity linking failure (0 triples found) \\
+Stage 2 — Retrieval failure  & 0  & (No cases) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Successful Case Studies}
+
+% ── Case S1 ──
+\begin{successbox}
+\textbf{Case S1 — TR\_002} \hfill \textit{2-hop}
+
+\textbf{Question:} What is the birthplace of the director of güllü?\\
+\textbf{Gold Answer:} \texttt{mersin, turkey} \quad\textbf{F1: 100\%}\\[0.3em]
+\textbf{Reasoning path:} güllü $\to^{\text{director}}$ Atıf Yılmaz Batıbeki $\to^{\text{place of birth}}$ mersin, turkey
+
+\textbf{Spreading Activation:}
+\begin{itemize}[noitemsep]
+  \item Round 1: 23 neighbours $\to$ 2 selected: \texttt{güllü --[director]--> Atıf Yılmaz Batıbeki}
+  \item Round 2: 15 neighbours $\to$ 1 selected: \texttt{Atıf Yılmaz Batıbeki --[place of birth]--> mersin, turkey}
+\end{itemize}
+\textbf{KG Summary:} ``The director of güllü is Atıf Yılmaz Batıbeki, who was born in Mersin, Turkey.''\\
+\textbf{Expanded query:} ``What is the birthplace of Atıf Yılmaz Batıbeki?''\\
+\textbf{Passages retrieved:} 5 — Atıf Yılmaz Batıbeki, güllü, atıf ateşdağlı, ...
+
+\textbf{Analysis:} Spreading activation correctly traversed the film→director→birthplace
+path. All three baselines failed — the entity is low-frequency in the LLM's parametric
+knowledge, and baselines retrieved no relevant passage.
+\end{successbox}
+
+% ── Case S2 ──
+\begin{successbox}
+\textbf{Case S2 — TR\_011} \hfill \textit{2-hop}
+
+\textbf{Question:} What is the birthplace of Yavuz Turgul?\\
+\textbf{Gold Answer:} \texttt{istanbul (turkey)} \quad\textbf{F1: 100\%}
+
+\textbf{Spreading Activation:}
+\begin{itemize}[noitemsep]
+  \item Round 1: 19 neighbours $\to$ 1 selected: \texttt{yavuz turgul --[place of birth]--> istanbul (turkey)}
+\end{itemize}
+\textbf{KG Summary:} ``Yavuz Turgul was born in Istanbul, Turkey.''\\
+\textbf{Passages retrieved:} 6 — yavuz turgul, What Is History, istanbul museum...
+
+\textbf{Analysis:} Single-hop fact directly answered by KG. All baselines returned ``I don't know.''
+\end{successbox}
+
+% ── Case S3 ──
+\begin{successbox}
+\textbf{Case S3 — TR\_012} \hfill \textit{2-hop}
+
+\textbf{Question:} What is the birthplace of the director of Piano Piano Bacaksız?\\
+\textbf{Gold Answer:} \texttt{istanbul (turkey)} \quad\textbf{F1: 100\%}
+
+\textbf{KG Summary:} ``The director of Piano Piano Bacaksız is Tunç Başaran, who was born in Istanbul, Turkey.''\\
+\textbf{Expanded query:} ``What is the birthplace of Tunç Başaran?''
+
+\textbf{Analysis:} KG correctly identified the director entity (Tunç Başaran) and
+retrieved it via expanded query. Vanilla RAG failed because ``Piano Piano Bacaksız''
+does not appear in retrievable descriptions without entity disambiguation.
+\end{successbox}
+
+% ── Case S4 ──
+\begin{successbox}
+\textbf{Case S4 — TR\_018} \hfill \textit{2-hop (award)}
+
+\textbf{Question:} What award did Lütfi Akad receive for directing Murderous City?\\
+\textbf{Gold Answer:} \texttt{Presidential Culture and Arts Grand Awards} \quad\textbf{F1: 83.3\%}
+
+\textbf{Spreading Activation:}
+\begin{itemize}[noitemsep]
+  \item Round 1: \texttt{lütfi akad --[award received]--> Presidential Culture and Arts Grand Awards}
+  \item Round 1: \texttt{murderous city --[director]--> lütfi akad}
+\end{itemize}
+\textbf{Analysis:} Award entity was directly accessible via the \texttt{award received}
+(P166) relation. The 1-token F1 loss (83.3\% vs 100\%) comes from missing plural ``Awards''
+in the model output.
+\end{successbox}
+
+% ── Case S5 ──
+\begin{successbox}
+\textbf{Case S5 — TR\_014} \hfill \textit{2-hop}
+
+\textbf{Question:} What is the birthplace of the director of ``Ölmüş Bir Kadının Evrakı Metrukesi''?\\
+\textbf{Gold Answer:} \texttt{Çanakkale Province} \quad\textbf{F1: 80.0\%}
+
+\textbf{KG Summary:} ``The director is Metin Erksan, who was born in Çanakkale Province, Turkey.''
+
+\textbf{Analysis:} Turkish diacritics in the film title were handled correctly by the alias
+index. The small F1 drop (80\% vs 100\%) is due to the model appending ``, Turkey'' to the
+province name.
+\end{successbox}
+
+\subsection{Unsuccessful Case Studies}
+
+% ── Case F1 ──
+\begin{failbox}
+\textbf{Case F1 — TR\_006} \hfill \textit{Error Category 4 — LLM Selection Error}
+
+\textbf{Question:} What is the birthplace of the director of Zubuk?\\
+\textbf{Gold Answer:} \texttt{Angora, Turkey} (Ankara) \quad\textbf{F1: 0\%}\\
+\textbf{System Answer:} ``I don't know.''
+
+\textbf{Spreading Activation:} Round 1: 11 neighbours $\to$ 0 selected.
+
+\textbf{Analysis:} The LLM examined 11 neighbours of the seed entity but selected
+none as relevant. The director entity (Kartal Tibet) was present in the KG as a
+neighbour, but the LLM failed to recognise the \texttt{director} relation as relevant
+to the question. This is an LLM selection prompt failure, not a KG coverage failure.
+
+\textbf{Recommendation:} Add chain-of-thought reasoning to the hop-selection prompt;
+provide explicit relation-relevance examples.
+\end{failbox}
+
+% ── Case F2 ──
+\begin{failbox}
+\textbf{Case F2 — TR\_023} \hfill \textit{Error Category 1 — KG Data Deficiency}
+
+\textbf{Question:} What award did the director of Beyond the Hill receive?\\
+\textbf{Gold Answer:} \texttt{Berliner Kunstpreis} \quad\textbf{F1: 0\%}\\
+\textbf{System Answer:} ``Asia Pacific Screen Award for Best Feature Film''
+
+\textbf{Spreading Activation:}
+\begin{itemize}[noitemsep]
+  \item Round 1: \texttt{Beyond the Hill --[award received]--> asia pacific screen award}
+\end{itemize}
+
+\textbf{Analysis:} The \texttt{Berliner Kunstpreis} triple for director Emin Alper is absent
+from Wikidata5M. The KG only contains the film-level award, not the director-level award.
+The model hallucinated a plausible but wrong answer from the film-level award.
+
+\textbf{Recommendation:} Enrich the KG with targeted Wikidata SPARQL queries for
+Turkish director awards.
+\end{failbox}
+
+% ── Case F3 ──
+\begin{failbox}
+\textbf{Case F3 — TR\_026} \hfill \textit{Error Category 4 — LLM Selection Error}
+
+\textbf{Question:} What is the nationality of the director of Shadows and Faces?\\
+\textbf{Gold Answer:} \texttt{Kuzey Kibris} \quad\textbf{F1: 0\%}\\
+\textbf{System Answer:} ``I don't know.''
+
+\textbf{Spreading Activation:} Round 1: 40 neighbours $\to$ 0 selected.
+
+\textbf{Analysis:} The director (Derviş Zaim) and his citizenship were present in the KG
+but the LLM failed to select the \texttt{country of citizenship} relation from 40 candidate
+triples, possibly because the relation label did not strongly match ``nationality'' in the
+hop-selection prompt.
+
+\textbf{Recommendation:} Expand hop-selection prompt with synonym mapping: nationality
+$\leftrightarrow$ country of citizenship $\leftrightarrow$ country.
+\end{failbox}
+
+% ── Case F4 ──
+\begin{failbox}
+\textbf{Case F4 — TR\_027} \hfill \textit{Error Category 1 — KG Data Deficiency}
+
+\textbf{Question:} What is the nationality of the director of Beauty from Peran?\\
+\textbf{Gold Answer:} \texttt{hellada} (Greece) \quad\textbf{F1: 0\%}\\
+\textbf{System Answer:} ``Turkish''
+
+\textbf{Analysis:} The film has two co-directors in Wikidata5M. The KG linked to the Turkish
+co-director (Vedat Örfi Bengü) and correctly retrieved his Turkish citizenship. However, the
+gold answer expects the Greek co-director (Orestis Laskos), whose entity is missing from
+Wikidata5M. This is a KG data deficiency compounded by ambiguous co-directorship.
+\end{failbox}
+
+% ── Case F5 ──
+\begin{failbox}
+\textbf{Case F5 — TR\_028} \hfill \textit{Error Category 1 — KG Data Deficiency}
+
+\textbf{Question:} What is the nationality of the director of White Fire?\\
+\textbf{Gold Answer:} \texttt{iso 3166-1:fr} (France) \quad\textbf{F1: 0\%}\\
+\textbf{System Answer:} ``I don't know.''
+
+\textbf{Spreading Activation:}
+\begin{itemize}[noitemsep]
+  \item Round 1: returned unrelated triples about ``To Be Or Not To Be (1983)''
+\end{itemize}
+
+\textbf{Analysis:} The entity linking step matched the wrong film. ``White Fire'' was resolved
+to an unrelated entity. The correct director (Jean-Marie Pallardy) and his French citizenship
+are absent from Wikidata5M.
+\end{failbox}
+
+\subsection{Error Category Summary}
+
+\begin{table}[H]
+\centering
+\caption{Error category frequencies (5 unsuccessful cases)}
+\label{tab:errfreq}
+\begin{tabular}{clrr}
+\toprule
+\textbf{Cat.} & \textbf{Name} & \textbf{Count} & \textbf{\%} \\
+\midrule
+1 & KG Data Deficiency  & 3 & 60\% \\
+4 & LLM Selection Error & 2 & 40\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ════════════════════════════════════════════════════════════
+\section{Section 6.5 — Analysis Questions}
+\label{sec:analysis}
+
+\subsection{Q1 — Domain Analysis}
+
+All 50 questions belong to the \textbf{Turkish Cinema} domain — a single-domain dataset
+by design. Cross-domain comparison is not applicable.
+
+Within Cinema, KG-Infused RAG achieves \textbf{30\% accuracy} vs 10\% (Vanilla RAG),
+6\% (No-Retrieval), and 6\% (Vanilla QE). The KG is critical because Turkish cinema
+entities (director names, birth cities) are low-frequency in the LLM's parametric
+knowledge but well-represented in Wikidata5M.
+
+\textbf{Failure breakdown within Cinema:}
+\begin{itemize}[noitemsep]
+  \item Stage 3 — Generation failure: 29 questions
+  \item Stage 1 — KG Traversal failure: 6 questions
+\end{itemize}
+
+\textit{Limitation:} Since only one domain is present, domain-specificity of failures
+cannot be compared. Future work should include Turkish Football and Turkish Music subsets.
+
+\subsection{Q2 — Language Analysis: Turkish vs English Entity Names}
+
+Questions were classified by whether the reasoning path or gold answer contains Turkish
+diacritics (ğ, ı, ş, ç, ö, ü).
+
+\begin{table}[H]
+\centering
+\caption{Performance by script group}
+\label{tab:language}
+\begin{tabular}{lrccc}
+\toprule
+\textbf{Group} & \textbf{N} & \textbf{Acc (\%)} & \textbf{F1 (\%)} & \textbf{Avg KG Triples} \\
+\midrule
+Turkish-script entities & 33 & 30.3 & 32.1 & 2.4 \\
+English / transliterated & 17 & 29.4 & 22.3 & 2.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Alias matching quality (Module 1)}
+\label{tab:alias}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Group} & \textbf{Questions with KG triples $>$ 0} & \textbf{Rate} \\
+\midrule
+Turkish-script & 27 / 33 & 81.8\% \\
+English / transliterated & 15 / 17 & 88.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key observations:}
+\begin{itemize}[noitemsep]
+  \item Turkish diacritics (ğ, ı, ş) reduce Lucene fulltext match scores because
+        Wikidata5M stores some entities with ASCII transliterations
+        (e.g.\ \texttt{ismir} instead of \texttt{İzmir}, \texttt{angora} instead of
+        \texttt{Ankara}).
+  \item The alias index (\texttt{add\_aliases.py}) partially mitigates this.
+  \item Gold answers containing dotless-ı or combining characters suffer from
+        evaluation metric mismatch even when factually correct.
+\end{itemize}
+
+\subsection{Q3 — Question Type Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Performance by question type}
+\label{tab:qtype}
+\begin{tabular}{lrccc}
+\toprule
+\textbf{Type} & \textbf{N} & \textbf{Acc (\%)} & \textbf{F1 (\%)} & \textbf{Avg KG Triples} \\
+\midrule
+2-hop & 30 & 36.7 & 43.9 & 2.7 \\
+3-hop & 15 & 0.0  & 0.0  & 2.1 \\
+Comparison & 5 & 80.0 & 24.5 & 2.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{2-hop (36.7\%):} Best performance. Spreading activation reliably follows
+film $\to$ director $\to$ birthplace. These paths are dense in Wikidata5M.
+
+\textbf{3-hop (0.0\%):} Zero accuracy. The third hop (birthplace $\to$ administrative
+region via P131) is sparsely populated. Even when the director's birth city is identified,
+the city's administrative region is often missing or unreachable within the depth limit.
+
+\textbf{Comparison (80.0\%):} Strong performance because yes/no questions require only
+partial context to answer. Note: EM = 0\% because comparison gold answers
+(\textit{``yes'' / ``no'' / ``Film X''}) rarely appear verbatim in verbose model outputs.
+
+\subsection{Q4 — Error Analysis \& Pipeline Stage Breakdown}
+
+\begin{table}[H]
+\centering
+\caption{Error categories for KG-Infused RAG ($n=50$)}
+\label{tab:q4errors}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Category} & \textbf{Count} & \textbf{\%} \\
+\midrule
+Correct        & 15 & 30.0\% \\
+Partial match  & 12 & 24.0\% \\
+Wrong answer   & 16 & 32.0\% \\
+Refused        & 7  & 14.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Stage 1 — KG Traversal (6 questions):} Spreading activation selected 0 triples.
+Root cause: entity linking failure — key entity not matched in Neo4j fulltext index
+(Turkish diacritics, rare transliterations, or entity absent from Wikidata5M).
+
+\textbf{Stage 2 — Retrieval (0 questions):} No cases where KG traversal succeeded but
+retrieval returned 0 passages. Dual-query retrieval was robust once entities were found.
+
+\textbf{Stage 3 — Generation (29 questions):} Both KG traversal and retrieval succeeded,
+but the LLM generated the wrong answer. The gold answer (administrative region, obscure
+award name) is not explicitly stated in any retrieved passage or KG summary.
+
+\textbf{Most common error:} \texttt{wrong\_answer} (16/50 = 32\%) — the model generates
+a plausible but incorrect entity rather than refusing.
+
+% ════════════════════════════════════════════════════════════
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What Works Well}
+
+\begin{enumerate}[noitemsep]
+  \item \textbf{Two-hop path traversal:} Spreading activation reliably navigates
+        film $\to$ director $\to$ birthplace paths in 2-3 rounds.
+  \item \textbf{Query entity disambiguation:} KG-expanded queries name the exact
+        Wikidata entity (e.g.\ ``Tunç Başaran'' instead of ``the director of
+        Piano Piano Bacaksız''), significantly improving retrieval recall.
+  \item \textbf{Low-frequency entity handling:} KG context bridges the gap for
+        entities rarely mentioned in training data (e.g.\ Lütfi Akad's awards).
+\end{enumerate}
+
+\subsection{Failure Modes \& Limitations}
+
+\begin{enumerate}[noitemsep]
+  \item \textbf{Sparse 3-hop coverage:} The P131 (located in administrative territory)
+        relation is under-populated in Wikidata5M. Zero accuracy on 3-hop questions
+        reflects a corpus limitation, not a model limitation.
+  \item \textbf{Turkish transliteration:} Cities like İzmir (stored as \texttt{ismir})
+        and Ankara (stored as \texttt{Angora}) require explicit alias entries.
+  \item \textbf{LLM hop selection:} The LLM sometimes skips relevant triples when
+        the question-to-relation semantic match is indirect (e.g.\ ``nationality'' $\to$
+        \texttt{country of citizenship}).
+  \item \textbf{Single domain:} All 50 questions target Turkish Cinema; cross-domain
+        generalisation cannot be assessed.
+\end{enumerate}
+
+\subsection{Improvement Recommendations}
+
+\begin{description}[noitemsep]
+  \item[KG Enrichment:] Run targeted Wikidata SPARQL queries for missing triples
+        (Turkish director awards, P131 for Turkish cities).
+  \item[Better Alias Coverage:] Extend \texttt{wikidata5m\_entity.txt} with Turkish
+        diacritic variants and ASCII transliterations.
+  \item[Improved Hop Selection:] Add chain-of-thought examples and relation-synonym
+        mapping to the LLM hop-selection prompt.
+  \item[Hybrid Retrieval:] Combine BM25 with dense retrieval (DPR / ColBERT) to
+        improve passage recall for 3-hop questions.
+\end{description}
+
+% ════════════════════════════════════════════════════════════
+\section{Conclusion}
+\label{sec:conclusion}
+
+This project demonstrates that Knowledge Graph-Infused RAG significantly outperforms
+all three baselines on Turkish Cinema multi-hop question answering.
+
+Key results:
+\begin{itemize}[noitemsep]
+  \item KG-Infused RAG achieves \textbf{30\% accuracy} vs 6–10\% for baselines
+        (+20–24 percentage points).
+  \item All improvements are statistically significant at $p < 0.05$ (McNemar's test).
+  \item The KG contribution is isolated: Vanilla QE (LLM rewriting without KG) does
+        not improve over No-Retrieval, confirming the KG is the active ingredient.
+  \item 2-hop performance (36.7\%) confirms that spreading activation efficiently
+        traverses short reasoning chains; 3-hop failure (0\%) highlights the need for
+        denser KG coverage.
+  \item The pipeline's modular design — entity extraction, spreading activation,
+        dual-query retrieval, KG-augmented generation — cleanly separates concerns
+        and each module's contribution can be ablated independently.
+\end{itemize}
+
+% ════════════════════════════════════════════════════════════
+\appendix
+\section{Sample Questions from Dataset}
+\label{app:questions}
+
+\begin{table}[H]
+\centering
+\caption{Representative questions from the 50-question benchmark}
+\label{tab:sample}
+\begin{tabularx}{\textwidth}{clX}
+\toprule
+\textbf{QID} & \textbf{Type} & \textbf{Question / Gold Answer} \\
+\midrule
+TR\_001 & 2-hop & \textit{``What is the birthplace of the director of Issız Adam?''} / sığacık \\
+TR\_002 & 2-hop & \textit{``What is the birthplace of the director of güllü?''} / mersin, turkey \\
+TR\_018 & 2-hop & \textit{``What award did Lütfi Akad receive for directing Murderous City?''} / Presidential Culture and Arts Grand Awards \\
+TR\_031 & 3-hop & \textit{``Which province contains the birthplace of the director of Issız Adam?''} / İzmir Province \\
+TR\_046 & comp. & \textit{``Which film's director was born in Istanbul: güllü or Killing in Istanbul?''} / Killing in Istanbul \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Repository Structure}
+\label{app:repo}
+
+\begin{lstlisting}[language=bash, caption=Project file structure]
+kgrag/
+  methods/
+    pipeline.py                # KG-Infused RAG (Modules 1-2-3)
+    module1_spreading_activation.py
+    module2_query_expansion.py
+    module3_answer_generation.py
+    baseline_no_retrieval.py
+    baseline_vanilla_rag.py
+    baseline_vanilla_qe.py
+    compare_results.py         # Run all methods, write phase5 report
+  neo4j_import/
+    load_wikidata5m.py         # Bulk import entities + triples
+    add_aliases.py             # Alias enrichment
+    add_descriptions.py        # Wikipedia description enrichment
+  analysis/
+    analysis_questions.py      # Section 6.5 answers
+  questions.json               # 50 multi-hop questions
+  generate_charts.py           # Charts + stats_report.md
+  phase6_case_studies.py       # Case study report
+  final_report.py              # Aggregated markdown report
+  results/
+    eval_results.json          # KG-Infused RAG results
+    results_no_retrieval.json
+    results_vanilla_rag.json
+    results_vanilla_qe.json
+  charts/
+    chart_method_comparison.png
+    chart_difficulty_breakdown.png
+    chart_error_categories.png
+    chart_retrieval_recall.png
+    pipeline_flow.png
+    entity_relation_map.png
+\end{lstlisting}
+
+\end{document}

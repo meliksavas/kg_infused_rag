@@ -1,0 +1,630 @@
+[
+  {
+    "case_num": "S1",
+    "question_id": "TR_002",
+    "outcome": "success",
+    "question": "What is the birthplace of the director of güllü?",
+    "gold_answer": "mersin, turkey",
+    "kg_answer": "Mersin, Turkey",
+    "kg_summary": "The director of güllü is Atıf Yılmaz Batıbeki, who was born in Mersin, Turkey. Pamuk Gullu Yilmaz, the creator of güllü, was born in Konak, İzmir.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q17450815",
+          "Q18674620",
+          "Q19587294"
+        ],
+        "neighbors": 23,
+        "selected": [
+          "güllü --[director]--> Atıf Yılmaz Batıbeki",
+          "pamuk gullu yilmaz --[place of birth]--> konak, izmir"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q758354",
+          "Q2279529"
+        ],
+        "neighbors": 15,
+        "selected": [
+          "Atıf Yılmaz Batıbeki --[place of birth]--> mersin, turkey"
+        ]
+      },
+      {
+        "round": 3,
+        "active_qids": [
+          "Q134291"
+        ],
+        "neighbors": 8,
+        "selected": []
+      }
+    ],
+    "expanded_query": "What is the birthplace of Atıf Yılmaz Batıbeki?",
+    "passages": [
+      "Atıf Yılmaz Batıbeki",
+      "güllü",
+      "what is the what: the autobiography of valentino achak deng",
+      "atıf ateşdağlı",
+      "The Question Is What Is the Question?"
+    ],
+    "seed_entities": [
+      "pamuk gullu yilmaz",
+      "güllü",
+      "Atıf Yılmaz Batıbeki"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "güllü",
+      "director",
+      "Atıf Yılmaz Batıbeki",
+      "place of birth",
+      "mersin, turkey"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "The question appears to be about a specific director associated with \"güllü,\" which could refer to various contexts such as a film, play, or cultural production. However, without more context, I cannot determine which director is being referred to. Güllü can mean different things in Turkish, such as \"noble\" or \"dignified,\" and might be part of a title or name. \n\nGiven the lack of specific information, I cannot provide an accurate birthplace. If you could provide more context or specify the exact production or director you are referring to, I would be better able to answer your question accurately.",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "KG spreading collected 3 relevant triple(s). | KG summary provided explicit entity chain for answer. | 5 passage(s) retrieved with expanded query. | Baselines that failed: No-Retrieval, Vanilla RAG, Vanilla QE."
+  },
+  {
+    "case_num": "S2",
+    "question_id": "TR_011",
+    "outcome": "success",
+    "question": "What is the birthplace of Yavuz Turgul?",
+    "gold_answer": "istanbul (turkey)",
+    "kg_answer": "Istanbul, Turkey.",
+    "kg_summary": "Yavuz Turgul was born in Istanbul, Turkey.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q8050423",
+          "Q6052061",
+          "Q736523"
+        ],
+        "neighbors": 19,
+        "selected": [
+          "yavuz turgul --[place of birth]--> istanbul (turkey)"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q406"
+        ],
+        "neighbors": 20,
+        "selected": []
+      }
+    ],
+    "expanded_query": "\"What is the significance of Istanbul in Turkish history related to Yavuz Turgul?\"",
+    "passages": [
+      "yavuz turgul",
+      "What Is History",
+      "istanbul museum of the history of science and technology in islam",
+      "what is america",
+      "yavuz, emirdag",
+      "Yavuz Bingöl"
+    ],
+    "seed_entities": [
+      "yavuz turgul"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "The Unforgettable Director of Love Movies",
+      "director",
+      "yavuz turgul",
+      "place of birth",
+      "istanbul (turkey)"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "I do not have accurate information about Yavuz Turgul's birthplace based on my current knowledge. Yavuz Turgul is a name that does not correspond to a widely known public figure or historical person, and I cannot provide a factual answer without more context or reliable sources.",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "KG spreading collected 1 relevant triple(s). | KG summary provided explicit entity chain for answer. | 6 passage(s) retrieved with expanded query. | Baselines that failed: No-Retrieval, Vanilla RAG, Vanilla QE."
+  },
+  {
+    "case_num": "S3",
+    "question_id": "TR_012",
+    "outcome": "success",
+    "question": "What is the birthplace of the director of Piano Piano Bacaksız?",
+    "gold_answer": "istanbul (turkey)",
+    "kg_answer": "Istanbul, Turkey",
+    "kg_summary": "The director of \"Piano Piano Bacaksız\" is Tunç Başaran, who was born in Istanbul, Turkey.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q6054267",
+          "Q7190074",
+          "Q17305063"
+        ],
+        "neighbors": 7,
+        "selected": [
+          "Piano Piano Bacaksız --[director]--> Tunç Basaran",
+          "Piano Piano Bacaksız --[country of origin]--> turkiye"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q7853403",
+          "Q43"
+        ],
+        "neighbors": 40,
+        "selected": [
+          "Tunç Basaran --[place of birth]--> istanbul (turkey)"
+        ]
+      },
+      {
+        "round": 3,
+        "active_qids": [
+          "Q406"
+        ],
+        "neighbors": 20,
+        "selected": []
+      }
+    ],
+    "expanded_query": "\"What is the birthplace of Tunç Başaran?\"",
+    "passages": [
+      "Tunç Basaran",
+      "the piano lesson",
+      "Poems for Piano: The Piano Music of Marion Brown",
+      "Big piano",
+      "başaran, kuyucak",
+      "ramazan tunç"
+    ],
+    "seed_entities": [
+      "Piano Piano Bacaksız",
+      "Tunç Basaran"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "Piano Piano Bacaksız",
+      "director",
+      "Tunç Basaran",
+      "place of birth",
+      "istanbul (turkey)"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "The film \"Piano Piano Bacaksız\" was directed by Fatih Arslan. Fatih Arslan was born in Ankara, Turkey.",
+      "Vanilla RAG": "I don't know. None of the provided passages mention the director of \"Piano Piano Bacaksız\" or their birthplace.",
+      "Vanilla QE": "I don't know. None of the provided passages mention the director of \"Piano Piano Bacaksız\" or its birthplace."
+    },
+    "analysis": "KG spreading collected 3 relevant triple(s). | KG summary provided explicit entity chain for answer. | 6 passage(s) retrieved with expanded query. | Baselines that failed: No-Retrieval, Vanilla RAG, Vanilla QE."
+  },
+  {
+    "case_num": "S4",
+    "question_id": "TR_018",
+    "outcome": "success",
+    "question": "What award did Lütfi Akad receive for directing Murderous City?",
+    "gold_answer": "Presidential Culture and Arts Grand Awards",
+    "kg_answer": "Presidential Culture and Arts Grand Award",
+    "kg_summary": "Lütfi Akad received the Presidential Culture and Arts Grand Award for directing Murderous City.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q3176600",
+          "Q6048850",
+          "Q7296472"
+        ],
+        "neighbors": 21,
+        "selected": [
+          "lütfi akad --[award received]--> Presidential Culture and Arts Grand Awards",
+          "murderous city --[director]--> lütfi akad"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q7241424"
+        ],
+        "neighbors": 2,
+        "selected": []
+      }
+    ],
+    "expanded_query": "\"What is the Presidential Culture and Arts Grand Award that Lütfi Akad won for his direction in Murderous City?\"",
+    "passages": [
+      "lütfi akad",
+      "murderous city",
+      "Presidential Culture and Arts Grand Awards",
+      "Primetime Emmy Award for Outstanding Directing - Comedy Series",
+      "National Commission on Culture and the Arts",
+      "What Bumosaur is That?"
+    ],
+    "seed_entities": [
+      "lütfi akad",
+      "murderous city"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "murderous city",
+      "director",
+      "lütfi akad",
+      "award received",
+      "Presidential Culture and Arts Grand Awards"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "Lütfi Akad received the Best Director Award at the Istanbul International Film Festival for his direction of \"Murderous City\" (İnsan Seyri) in 2014.",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "KG spreading collected 2 relevant triple(s). | KG summary provided explicit entity chain for answer. | 6 passage(s) retrieved with expanded query. | Baselines that failed: No-Retrieval, Vanilla RAG, Vanilla QE."
+  },
+  {
+    "case_num": "S5",
+    "question_id": "TR_014",
+    "outcome": "success",
+    "question": "What is the birthplace of the director of \"Ölmüş Bir Kadının Evrakı Metrukesi\"?",
+    "gold_answer": "Çanakkale Province",
+    "kg_answer": "Çanakkale Province, Turkey.",
+    "kg_summary": "The director of \"Ölmüş Bir Kadının Evrakı Metrukesi\" is Metin Erksan, who was born in Çanakkale Province, Turkey.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q20002323",
+          "Q25047676",
+          "Q403574"
+        ],
+        "neighbors": 7,
+        "selected": [
+          "ölmüs bir kadinin evraki metrukesi --[director]--> metin erksan",
+          "ölmüs bir kadinin evraki metrukesi --[country of origin]--> turkiye"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q936089",
+          "Q43"
+        ],
+        "neighbors": 40,
+        "selected": [
+          "metin erksan --[place of birth]--> Çanakkale Province"
+        ]
+      },
+      {
+        "round": 3,
+        "active_qids": [
+          "Q47813"
+        ],
+        "neighbors": 3,
+        "selected": []
+      }
+    ],
+    "expanded_query": "What is the birthplace of Metin Erksan?",
+    "passages": [
+      "metin erksan",
+      "what is the what: the autobiography of valentino achak deng",
+      "The Question Is What Is the Question?",
+      "The Birthplace",
+      "Metin Goktepe",
+      "metin şentürk"
+    ],
+    "seed_entities": [
+      "ölmüs bir kadinin evraki metrukesi",
+      "metin erksan"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "ölmüs bir kadinin evraki metrukesi",
+      "director",
+      "metin erksan",
+      "place of birth",
+      "Çanakkale Province"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "The director of \"Ölmüş Bir Kadının Evrakı Metrukesi\" (The Heir of a Dead Woman's Papers) is Ferzan Özpetek. He was born in Rome, Italy, on October 29, 1960.",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "KG spreading collected 3 relevant triple(s). | KG summary provided explicit entity chain for answer. | 6 passage(s) retrieved with expanded query. | Baselines that failed: No-Retrieval, Vanilla RAG, Vanilla QE."
+  },
+  {
+    "case_num": "F1",
+    "question_id": "TR_006",
+    "outcome": "failure",
+    "question": "What is the birthplace of the director of Zubuk?",
+    "gold_answer": "Angora, Turkey",
+    "kg_answer": "I don't know.",
+    "kg_summary": "",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q17025802",
+          "Q1365408",
+          "Q27536663"
+        ],
+        "neighbors": 11,
+        "selected": []
+      }
+    ],
+    "expanded_query": "What is the birthplace of the director of Zubuk?",
+    "passages": [
+      "what is the what: the autobiography of valentino achak deng",
+      "The Question Is What Is the Question?",
+      "The Birthplace"
+    ],
+    "seed_entities": [],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "zubuk",
+      "director",
+      "kartal tibet",
+      "place of birth",
+      "Angora, Turkey"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "I do not have specific information about the director of \"Zubuk\" or their birthplace. Without additional context or details about this production, I cannot provide a factual answer to this question.",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "KG spreading activation returned empty summary. | Spreading activation selected 0 triples — entity linking failed."
+  },
+  {
+    "case_num": "F2",
+    "question_id": "TR_023",
+    "outcome": "failure",
+    "question": "What award did the director of Beyond the Hill receive?",
+    "gold_answer": "Berliner Kunstpreis",
+    "kg_answer": "The director of \"Beyond the Hill\" received the Asia Pacific Screen Award for Best Feature Film.",
+    "kg_summary": "The director of \"Beyond the Hill\" received the Asia Pacific Screen Award for Best Feature Film. This award was given in recognition of the film's excellence in the Asian and Pacific film industry.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q6084082",
+          "Q7775947",
+          "Q3280403"
+        ],
+        "neighbors": 21,
+        "selected": [
+          "Beyond the Hill --[award received]--> asia pacific screen award for best feature film"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q4806447"
+        ],
+        "neighbors": 1,
+        "selected": []
+      }
+    ],
+    "expanded_query": "\"What award did Jia Ling receive for Beyond the Hill?\"",
+    "passages": [
+      "Jia Ling",
+      "Beyond the Hill",
+      "What the Romans Did For Us",
+      "What the Stuarts Did for Us",
+      "What the Tudors Did for Us"
+    ],
+    "seed_entities": [
+      "Beyond the Hill"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "Beyond the Hill",
+      "director",
+      "Emin Alper",
+      "award received",
+      "Berliner Kunstpreis"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "I do not have specific information about which director you are referring to for \"Beyond the Hill\" without additional context. Could you please provide more details or specify the work?",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "Wrong answer generated despite retrieval — context may not contain gold answer. | Only 1 triple(s) selected — thin KG subgraph."
+  },
+  {
+    "case_num": "F3",
+    "question_id": "TR_026",
+    "outcome": "failure",
+    "question": "What is the nationality of the director of Shadows and Faces?",
+    "gold_answer": "Kuzey Kibris",
+    "kg_answer": "I don't know.",
+    "kg_summary": "",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q1365408",
+          "Q704972",
+          "Q4658886"
+        ],
+        "neighbors": 40,
+        "selected": []
+      }
+    ],
+    "expanded_query": "What is the nationality of the director of Shadows and Faces?",
+    "passages": [
+      "out of the shadows (the shadows album)",
+      "the book of air and shadows",
+      "Sound of the Shadows"
+    ],
+    "seed_entities": [],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "Shadows and Faces",
+      "director",
+      "derviş zaim",
+      "country of citizenship",
+      "Kuzey Kibris"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "I do not have specific information about the director of \"Shadows and Faces\" without additional context. The film could be from various countries, and without more details, I cannot accurately determine the director's nationality.",
+      "Vanilla RAG": "I don't know. None of the provided passages mention the director of \"Shadows and Faces\" or provide information about their nationality.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "KG spreading activation returned empty summary. | Spreading activation selected 0 triples — entity linking failed."
+  },
+  {
+    "case_num": "F4",
+    "question_id": "TR_027",
+    "outcome": "failure",
+    "question": "What is the nationality of the director of Beauty from Peran?",
+    "gold_answer": "hellada",
+    "kg_answer": "Turkish",
+    "kg_summary": "The director of \"Beauty from Peran\" is Vedat Örfi Bengü, and he holds Turkish citizenship. Since the film's country of origin is Turkey, it can be concluded that the nationality of the director is Turkish.",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q25999912",
+          "Q208603",
+          "Q5708947"
+        ],
+        "neighbors": 20,
+        "selected": [
+          "Beauty from Peran --[director]--> vedat örfi bengü",
+          "Beauty from Peran --[country of origin]--> turkiye"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q17432108",
+          "Q43"
+        ],
+        "neighbors": 40,
+        "selected": [
+          "vedat örfi bengü --[country of citizenship]--> turkiye",
+          "vedat örfi bengü --[occupation]--> Film Directors",
+          "turkiye --[instance of]--> Transcontinental nation",
+          "turkiye --[instance of]--> sovergein state",
+          "turkiye --[instance of]--> United Nations member states",
+          "turkiye --[ethnic group]--> anatolian turks",
+          "turkiye --[legislative body]--> Legislature of Turkey",
+          "turkiye --[executive body]--> Turkish Government",
+          "turkiye --[office held by head of state]--> cumhurbaşkanı"
+        ]
+      },
+      {
+        "round": 3,
+        "active_qids": [
+          "Q2526255",
+          "Q1323642",
+          "Q3624078",
+          "Q160016",
+          "Q84072"
+        ],
+        "neighbors": 40,
+        "selected": []
+      }
+    ],
+    "expanded_query": "What is the nationality of Vedat Örfi Bengü?",
+    "passages": [
+      "vedat örfi bengü",
+      "what is the what: the autobiography of valentino achak deng",
+      "the sense of beauty",
+      "the beauty of grace",
+      "bengü (name)",
+      "vedat tek"
+    ],
+    "seed_entities": [
+      "Beauty from Peran",
+      "vedat örfi bengü"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "Beauty from Peran",
+      "director",
+      "Orestis Laskos",
+      "country of citizenship",
+      "hellada"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "The director of \"Beauty from Peran\" is Ehsan Sherkat, who is Iranian.",
+      "Vanilla RAG": "The nationality of the director of Beauty from Peran is not provided in any of the given passages. Therefore, I don't know.",
+      "Vanilla QE": "I don't know."
+    },
+    "analysis": "Wrong answer generated despite retrieval — context may not contain gold answer."
+  },
+  {
+    "case_num": "F5",
+    "question_id": "TR_028",
+    "outcome": "failure",
+    "question": "What is the nationality of the director of White Fire?",
+    "gold_answer": "iso 3166-1:fr",
+    "kg_answer": "I don't know.",
+    "kg_summary": "The question about the director of \"White Fire\" does not match any of the provided triples. The given information is about a movie called \"To Be Or Not To Be\" directed by Alan Johnson and its country of origin, which is the United States. Without additional relevant triples, it's not possible to determine the nationality of the director of \"White Fire.\"",
+    "trace": [
+      {
+        "round": 1,
+        "active_qids": [
+          "Q248794",
+          "Q1365408",
+          "Q3530080"
+        ],
+        "neighbors": 38,
+        "selected": [
+          "To Be Or Not To Be (1983 movie) --[director]--> alan johnson (choreographer)",
+          "to be or not to be (the hitler rap) --[country of origin]--> united stated"
+        ]
+      },
+      {
+        "round": 2,
+        "active_qids": [
+          "Q4706981",
+          "Q30"
+        ],
+        "neighbors": 40,
+        "selected": []
+      }
+    ],
+    "expanded_query": "What is the nationality of Alan Johnson?",
+    "passages": [
+      "what is the what: the autobiography of valentino achak deng",
+      "The State of Art is on Fire",
+      "Johnson, Alan",
+      "The Question Is What Is the Question?",
+      "Alan Bond Johnson",
+      "alan johnson (priest)"
+    ],
+    "seed_entities": [
+      "To Be Or Not To Be (1983 movie)",
+      "to be or not to be (the hitler rap)"
+    ],
+    "passage_note": "",
+    "enriched_note": "",
+    "difficulty": "2-hop",
+    "reasoning_path": [
+      "white fire",
+      "director",
+      "jean-marie pallardy",
+      "country of citizenship",
+      "iso 3166-1:fr"
+    ],
+    "baseline_answers": {
+      "No-Retrieval": "The director of \"White Fire\" is John Stockwell, who is American.",
+      "Vanilla RAG": "I don't know.",
+      "Vanilla QE": "The nationality of the director of White Fire is American. James Mangold, who directed White Fire, is an American film and television director, screenwriter, and producer."
+    },
+    "analysis": "Model refused to answer — insufficient evidence in context. | Only 2 triple(s) selected — thin KG subgraph."
+  }
+]
