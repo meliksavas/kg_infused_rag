@@ -2,7 +2,7 @@
 
 Knowledge Graph-Infused Retrieval-Augmented Generation system for multi-hop question answering over Turkish Cinema entities in Wikidata5M.
 
-**CSE 474 / 5074** | Melik Savaş (20220808015) · Emre Cecanpunar (20220808020)
+**CSE 476** | Melik Savaş (20220808015)
 
 ---
 
